@@ -41,13 +41,6 @@
   "scripts": {
     "test": "node --test \"test/*.test.mjs\""
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/baigeiexe325/DSH-hdm-DLC.git"
-  },
-  "homepage": "https://github.com/baigeiexe325/DSH-hdm-DLC#readme",
-  "bugs": {
-    "url": "https://github.com/baigeiexe325/DSH-hdm-DLC/issues"
-  },
-  "license": "MIT"
+  "license": "MIT",
+  "private": true
 }

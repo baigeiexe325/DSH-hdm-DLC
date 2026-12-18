@@ -59,4 +59,4 @@ HDM-DLC 给 HDM 加「复数人格」：每个会话可以绑定一个人格，�
 - `readIam` → IAM 正文；`writeIam` → HDM 的写入结果；`readExtra` → 正文；`writeExtra` → `{ok, path, chars}`。
 - `recent` → `[{uid, date, title, gist, level}]`；`readMemory` → `{uid, level, fallback, path, text, truncated}`；`stats` → 记忆/天数/关键词/日记/字符数统计。
 - `guide` → `{iam, extra}` 两段写作指南。
-- `checkUpdates` → `{ok:true, items:[{name, installed, latest, outdated, source, note?}]}`；`installed` 优先取宿主 `pluginManager.listBundles` 的版本，拿不到再退回包自身解析。`source` 为 `github` 表示查的是 GitHub Release（`dsh-hdm` 查 `baigeiexe325/DSH-hdm`，`dsh-hdm-dlc` 查 `baigeiexe325/DSH-hdm-DLC`）；为 `local` 表示没有在线发布源的本地包（`latest:null`、`outdated:false`、不发请求，`note` 说明原因）。两个包任何一个查不到都返回 `{ok:false, reason}`。任何失败（网络、超时、发布源异常）返回 `{ok:false, reason}`，不抛错。
+- `checkUpdates` → `{ok:true, items:[{name, installed, latest, outdated, source, note?}]}`；`installed` 优先取宿主 `pluginManager.listBundles` 的版本，拿不到再退回包自身解析。`source` 为 `github` 表示查的是 GitHub Release（目前只有 `dsh-hdm` 用 `baigeiexe325/DSH-hdm`），为 `local` 表示本地私有包（`dsh-hdm-dlc`，`latest:null`、`outdated:false`、不发请求，`note` 说明原因）。任何失败（网络、超时、发布源异常）返回 `{ok:false, reason}`，不抛错。

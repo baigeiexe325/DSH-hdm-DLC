@@ -1,5 +1,5 @@
 // checkUpdates：网络失败 / 超时 / 非 200 都必须返回 {ok:false, reason}，不抛。
-// dsh-hdm 与 dsh-hdm-dlc 各有在线发布源（GitHub Releases），分别查各自仓库。
+// 只有 dsh-hdm 有在线发布源（GitHub Releases）；dsh-hdm-dlc 是本地私有包，不发请求。
 // 所有分支都用替身 fetch / listBundles，不真的打网络。
 
 import assert from "node:assert/strict";
@@ -61,12 +61,11 @@ test("GitHub Release 响应缺 tag_name：返回 ok:false，不抛", async () =>
   assert.match(result.reason, /没有 tag_name/);
 });
 
-test("成功分支：dsh-hdm 与 dsh-hdm-dlc 分别查各自的 GitHub Release", async () => {
+test("成功分支：dsh-hdm 查 GitHub Release，本地私有包不发请求", async () => {
   const seen = [];
   const fetch = async (url) => {
     seen.push(url);
-    const tag = url.includes("/DSH-hdm-DLC/") ? "v1.0.1" : "v0.5.0";
-    return { ok: true, status: 200, json: async () => ({ tag_name: tag }) };
+    return { ok: true, status: 200, json: async () => ({ tag_name: "v0.5.0" }) };
   };
   const result = await checkUpdates({ fetch, listBundles: async () => [] });
   assert.equal(result.ok, true);
@@ -75,31 +74,22 @@ test("成功分支：dsh-hdm 与 dsh-hdm-dlc 分别查各自的 GitHub Release",
     result.items.map((item) => item.name),
     ["dsh-hdm", "dsh-hdm-dlc"],
   );
-  assert.deepEqual(
-    seen,
-    [
-      "https://api.github.com/repos/baigeiexe325/DSH-hdm/releases/latest",
-      "https://api.github.com/repos/baigeiexe325/DSH-hdm-DLC/releases/latest",
-    ],
-    "两个包各查各的 Release",
-  );
+  assert.deepEqual(seen, ["https://api.github.com/repos/baigeiexe325/DSH-hdm/releases/latest"], "只有 dsh-hdm 有在线发布源");
   const [hdm, dlc] = result.items;
   assert.equal(hdm.latest, "0.5.0", "tag 的 v 前缀要去掉");
   assert.equal(hdm.source, "github");
   assert.equal(hdm.installed, null, "未注入清单时从本插件解析不到 peer 的版本，不冒充已装");
   assert.equal(dlc.installed, "1.0.1", "自身版本由 import.meta.resolve 读到");
-  assert.equal(dlc.latest, "1.0.1", "tag 的 v 前缀要去掉");
+  assert.equal(dlc.latest, null);
   assert.equal(dlc.outdated, false);
-  assert.equal(dlc.source, "github");
+  assert.equal(dlc.source, "local");
+  assert.match(dlc.note, /本地私有包/);
 });
 
 test("已装版本优先取宿主插件清单：链接安装的 dsh-hdm 不再显示未知", async () => {
   let asked = false;
   const result = await checkUpdates({
-    fetch: async (url) => {
-      const tag = url.includes("/DSH-hdm-DLC/") ? "v1.0.1" : "v0.4.2";
-      return { ok: true, status: 200, json: async () => ({ tag_name: tag }) };
-    },
+    fetch: async () => ({ ok: true, status: 200, json: async () => ({ tag_name: "v0.4.2" }) }),
     listBundles: async () => {
       asked = true;
       return [{ name: "dsh-hdm", version: "0.4.1" }];
@@ -112,9 +102,7 @@ test("已装版本优先取宿主插件清单：链接安装的 dsh-hdm 不再�
   assert.equal(hdm.latest, "0.4.2");
   assert.equal(hdm.outdated, true);
   assert.equal(dlc.installed, "1.0.1", "清单没有这个包时退回自身解析");
-  assert.equal(dlc.latest, "1.0.1");
-  assert.equal(dlc.outdated, false);
-  assert.equal(dlc.source, "github");
+  assert.equal(dlc.source, "local");
 });
 
 test("插件清单读取失败不影响检查结果", async () => {
