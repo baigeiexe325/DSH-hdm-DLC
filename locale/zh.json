@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "HDM-DLC · 复数人格",
+    "description": "在 HDM 之上提供侧边栏控制面板与人格管理：每个人格有各自的记忆目录、IAM 与 Extra，会话在发出第一条消息前绑定一个人格。依赖 dsh-hdm；HDM 不在时面板与人格功能一并停用。",
+    "detail": "docs/DETAIL.md"
+  }
+}

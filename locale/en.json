@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "HDM-DLC · Multiple Characters",
+    "description": "Adds a sidebar console and multiple characters on top of HDM: each character keeps its own memory folder, IAM and Extra, and a session is bound to one character before its first message. Requires dsh-hdm; without it the panel and the character tools stay off.",
+    "detail": "docs/DETAIL.md"
+  }
+}

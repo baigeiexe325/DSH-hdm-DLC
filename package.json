@@ -1,0 +1,53 @@
+{
+  "name": "dsh-hdm-dlc",
+  "version": "1.0.1",
+  "description": "HDM-DLC adds a sidebar console and multiple characters on top of HDM: per-persona memory, IAM and Extra, session binding, and update checks. Requires dsh-hdm.",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "dsh-bundle",
+    "hdm",
+    "memory"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baigeiexe325/DSH-hdm-DLC.git"
+  },
+  "homepage": "https://github.com/baigeiexe325/DSH-hdm-DLC#readme",
+  "bugs": {
+    "url": "https://github.com/baigeiexe325/DSH-hdm-DLC/issues"
+  },
+  "license": "MIT"
+}
